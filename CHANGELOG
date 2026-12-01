@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Stable]
 
+## [Unreleased]
+### Added
+- Translation catalogs (`codenerix_geodata/locale`, en and es). Until now the Spanish strings of this package were only in django-codenerix's catalog, which stops carrying them in 6.5.0.
+
 ## [4.0.7] - 2026-09-10
 ### Bug
 - Duplicated name in urls resolved
