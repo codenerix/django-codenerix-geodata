@@ -1,4 +1,4 @@
-.PHONY: default cleancache lint test release-guards build-check publish
+.PHONY: default cleancache lint test locales release-guards build-check publish
 
 VERSION := $(shell grep -oP '__version__ = "\K[^"]+' codenerix_geodata/__init__.py)
 
@@ -13,10 +13,22 @@ cleancache:
 lint:
 	-# Lint, same commands as the CI workflow...
 	uv run ruff check .
+	@# Only tests/ is formatted yet; the package keeps its layout until its cleanup
+	uv run ruff format --check tests
 
 test:
 	-# Run tests...
 	uv run python -m pytest
+
+locales:
+	-# Rebuild and compile the translation catalogues (needs gettext)...
+	@# Run from the package with the test settings, so the catalogue holds this
+	@# package's strings only, whatever project it is linked into. Both en and
+	@# es are compiled: both .mo files ship.
+	cd codenerix_geodata && DJANGO_SETTINGS_MODULE=tests.settings \
+		uv run django-admin cdnx_makemessages -l en -l es
+	cd codenerix_geodata && DJANGO_SETTINGS_MODULE=tests.settings \
+		uv run django-admin compilemessages -l en -l es
 
 release-guards:
 	-# Pre-flight checks for $(VERSION)...
