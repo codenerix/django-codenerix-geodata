@@ -92,3 +92,13 @@ ENV/
 # CODENERIX files
 /django_codenerix*.egg-info
 dist
+
+
+# Tool caches
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# make publish: tag message, left behind if `git tag` fails
+.tagmsg
