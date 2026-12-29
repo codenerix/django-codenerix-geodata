@@ -15,6 +15,7 @@ lint:
 	uv run ruff check .
 	@# Only tests/ is formatted yet; the package keeps its layout until its cleanup
 	uv run ruff format --check tests
+	uv run python scripts/check-python-floor.py
 
 test:
 	-# Run tests...
