@@ -37,6 +37,7 @@ from django.core.exceptions import ObjectDoesNotExist
 
 from codenerix_lib.debugger import Debugger
 from codenerix_extensions.helpers import FileBZ2
+from codenerix_geodata import models
 from codenerix_geodata.models import (
     Continent,
     Country,
@@ -300,34 +301,6 @@ class Command(BaseCommand, Debugger):
         print("")
         data_path = join(dirname(dirname(dirname(__file__))), "data")
 
-        # Importing language generated models
-        for lang in LANGUAGES:
-            exec(
-                "from codenerix_geodata.models import ContinentGeoName{}".format(
-                    lang
-                )
-            )
-            exec(
-                "from codenerix_geodata.models import CountryGeoName{}".format(
-                    lang
-                )
-            )
-            exec(
-                "from codenerix_geodata.models import RegionGeoName{}".format(
-                    lang
-                )
-            )
-            exec(
-                "from codenerix_geodata.models import ProvinceGeoName{}".format(
-                    lang
-                )
-            )
-            exec(
-                "from codenerix_geodata.models import CityGeoName{}".format(
-                    lang
-                )
-            )
-
         self.debug("Importing ...", color="yellow", tail=False)
         self.debug(" Continents", color="purple", head=False, tail=False)
         self.debug(
@@ -355,7 +328,7 @@ class Command(BaseCommand, Debugger):
             self.percent()
 
         for lang in LANGUAGES:
-            model_type = eval("ContinentGeoName{}".format(lang))
+            model_type = getattr(models, "ContinentGeoName{}".format(lang))
             items = continents.values()
             self.percent_init("    > Fill {}".format(lang), len(items))
             for continent in items:
@@ -402,7 +375,7 @@ class Command(BaseCommand, Debugger):
             self.percent()
 
         for lang in LANGUAGES:
-            model_type = eval("CountryGeoName{}".format(lang))
+            model_type = getattr(models, "CountryGeoName{}".format(lang))
             self.percent_init("    > Fill {}".format(lang), len(values))
             for country in values:
                 try:
@@ -456,7 +429,7 @@ class Command(BaseCommand, Debugger):
         self.debug(" ... Done", color="green", head=False)
 
         for lang in LANGUAGES:
-            model_type = eval("RegionGeoName{}".format(lang))
+            model_type = getattr(models, "RegionGeoName{}".format(lang))
             items = regions.values()
             self.percent_init("    > Fill {}".format(lang), len(items))
             for region in items:
@@ -520,7 +493,7 @@ class Command(BaseCommand, Debugger):
         self.debug(" ... Done", color="green", head=False)
 
         for lang in LANGUAGES:
-            model_type = eval("ProvinceGeoName{}".format(lang))
+            model_type = getattr(models, "ProvinceGeoName{}".format(lang))
             items = provinces.values()
             self.percent_init("    > Fill {}".format(lang), len(items))
             for province in items:
@@ -599,7 +572,7 @@ class Command(BaseCommand, Debugger):
         self.debug(" ... Done", color="green", head=False)
 
         for lang in LANGUAGES:
-            model_type = eval("CityGeoName{}".format(lang))
+            model_type = getattr(models, "CityGeoName{}".format(lang))
             items = cities.values()
             self.percent_init("    > Fill {}".format(lang), len(items))
             for city in items:
