@@ -746,9 +746,9 @@ class CityList(TranslatedMixin, GenCityUrl, GenList):
         return [
             ("{}__name".format(self.lang), _("Name")),
             ("time_zone", _("Time Zone")),
-            ("province__code".format(self.lang), _("Code province")),
+            ("province__code", _("Code province")),
             ("province__{}__name".format(self.lang), _("Province")),
-            ("country__code".format(self.lang), _("Code country")),
+            ("country__code", _("Code country")),
             ("country__{}__name".format(self.lang), _("Country")),
             ("country__continent__code", _("Code continent")),
             (

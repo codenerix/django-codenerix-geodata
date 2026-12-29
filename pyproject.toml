@@ -100,8 +100,6 @@ ignore = [
     "UP032",
     "UP035",
 ]
-# Two .format() calls on strings without placeholders (lines 749 and 751)
-"codenerix_geodata/views.py" = ["F523"]
 
 [tool.ruff.lint.isort]
 combine-as-imports = true
